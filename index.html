@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hariom Rajput Portfolio</title>
+<meta name="claude:search" content="Dark, tech-style portfolio website of a full stack developer working with React, Next.js, NestJS and PostgreSQL. Visitors read a profile written as code in an editor window, see a glowing system diagram of a healthcare web platform, and browse skills, experience, projects, education and contact details. Also called a developer portfolio, personal site or online CV, styled like a code editor or terminal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE tech personal site, dark and precise, the user asked for dark and techy
+   IDEA a code editor at night: the profile is a source file, sections are files in a project
+   PICTURE an editor window with the profile as a TypeScript object, then the platform drawn as a glowing system diagram
+   COLOUR near-black #0a0e13, panels #111821, mint #3ddc97 lead, sky #5cc8ff support, pink #ff7ab6 accent in code only
+   TYPE Space Grotesk 700 display, Inter text, JetBrains Mono for code and paths
+   LAYOUT name and intro left with the editor right on a laptop; phone stacks name, editor, buttons */
+:root{color-scheme:dark;--bg:#0a0e13;--panel:#111821;--panel2:#0d131a;--line:#1f2a36;--ink:#e6edf3;--mute:#93a1b2;--mint:#3ddc97;--sky:#5cc8ff;--pink:#ff7ab6;--yel:#f2cc60}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+nav .logo{font:600 16px "JetBrains Mono",monospace;text-decoration:none}
+nav .logo span{color:var(--mint)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font:400 14px "JetBrains Mono",monospace;color:var(--mute);padding:8px 0;display:inline-block}
+nav ul a:hover{color:var(--mint)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hi{font:400 15px "JetBrains Mono",monospace;color:var(--mint);margin:0 0 12px}
+h1{font:700 clamp(44px,7vw,80px)/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:0 0 14px;text-wrap:balance}
+.role{font:500 clamp(19px,2.2vw,24px)/1.3 "Space Grotesk",sans-serif;margin:0 0 14px;color:var(--sky)}
+.intro{max-width:56ch;color:var(--mute);font-size:17px;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;font:600 15px "JetBrains Mono",monospace;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--mint);border-color:var(--mint);color:#04140d}
+.btn:hover{border-color:var(--mint);color:var(--mint)}
+.btn.pri:hover{background:#5ff0b0;color:#04140d}
+.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.ed{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #3ddc9714,0 24px 60px -20px #3ddc9740}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57;flex:none}
+.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:10px;font:400 13px "JetBrains Mono",monospace;color:var(--mute);border-bottom:2px solid var(--mint);padding:2px 4px}
+.ed pre{margin:0;padding:16px 0;overflow-x:auto;font:400 14px/1.75 "JetBrains Mono",monospace;counter-reset:l}
+.ed pre div{padding:0 18px 0 0;white-space:pre}
+.ed pre div::before{counter-increment:l;content:counter(l);display:inline-block;width:3em;padding-right:1.2em;text-align:right;color:#3c4a5a}
+.k{color:var(--pink)}.v{color:var(--sky)}.s{color:var(--mint)}.p{color:var(--ink)}.c{color:#5d6b7c}.y{color:var(--yel)}
+.cur{display:inline-block;width:8px;height:1.1em;background:var(--mint);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:clamp(32px,4vw,56px)}
+.stats div{background:var(--panel2);padding:18px 20px}
+.stats dt{font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
+.stats dd{margin:4px 0 0;font:700 clamp(22px,2.4vw,30px)/1.1 "Space Grotesk",sans-serif}
+.stats dd small{display:block;font:400 14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+h2{font:700 clamp(32px,4vw,44px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.path{font:400 14px "JetBrains Mono",monospace;color:var(--mint);margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.sys{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:32px 32px}
+.fig{position:relative;min-height:430px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"JetBrains Mono",monospace}
+.flow{stroke-dasharray:6 8;animation:run 1.1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-28}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.sk h3{margin:0 0 12px;font:600 15px "JetBrains Mono",monospace;color:var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:4px 10px;font:400 13px "JetBrains Mono",monospace;color:var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:12px;padding:24px}
+.job h3{margin:0;font:700 22px/1.2 "Space Grotesk",sans-serif}
+.job .when{color:var(--mute);margin:8px 0 0;font-size:15px}
+.job .now{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:400 13px "JetBrains Mono",monospace;color:var(--mint)}
+.job .now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
+.job ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.job li{padding-left:22px;position:relative}
+.job li::before{content:">";position:absolute;left:0;color:var(--mint);font-family:"JetBrains Mono",monospace}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:16px}
+.pj{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:border-color .2s}
+.pj:hover{border-color:#3ddc9780}
+.pj .fp{padding:10px 16px;background:var(--panel2);border-bottom:1px solid var(--line);font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
+.pj .fp b{color:var(--mint);font-weight:400}
+.pj .in{padding:18px 18px 20px;display:grid;grid-template-rows:auto 1fr auto;gap:10px}
+.pj h3{margin:0;font:700 21px/1.2 "Space Grotesk",sans-serif}
+.pj p{margin:0;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:16px}
+.edu{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.edu .path{margin-bottom:10px}
+.edu h3{margin:0 0 6px;font:700 20px/1.25 "Space Grotesk",sans-serif}
+.edu p{margin:0;color:var(--mute)}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.ct div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:8px;align-content:start}
+.ct span{font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
+.ct b{font:600 17px/1.35 Inter,sans-serif;overflow-wrap:anywhere}
+.ct .btn{width:max-content;min-height:40px;font-size:14px}
+.note{font:400 14px "JetBrains Mono",monospace;color:var(--mint);margin:16px 0 0;min-height:1.5em}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding:20px max(5vw,16px);font:400 13px "JetBrains Mono",monospace;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.flow,.cur{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:14px}.fig{min-height:500px}.ed pre{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top"><span>~/</span>hariom</a><ul><li><a href="#system">system</a></li><li><a href="#skills">skills</a></li><li><a href="#experience">experience</a></li><li><a href="#projects">projects</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
+
+<header class="band" id="top"><div class="wrap">
+<div class="hero">
+<div>
+<p class="hi">$ whoami</p>
+<h1>Hariom Rajput</h1>
+<p class="role">Full Stack Developer · React · Next.js · NestJS · PostgreSQL</p>
+<p class="intro">I build production web apps end to end in TypeScript, from React and Next.js screens to NestJS microservices on PostgreSQL. For about two years I have been working on a healthcare platform that connects doctors, clinics and patients.</p>
+<div class="btns"><a class="btn pri" href="#contact">Get in touch</a><a class="btn" href="https://github.com/hariom-7234">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/hariom-rajput-2702801bb/">LinkedIn ↗</a></div>
+</div>
+<div class="ed" aria-label="Profile written as a TypeScript object">
+<div class="bar"><i></i><i></i><i></i><span>developer.ts</span></div>
+<pre id="code"></pre>
+</div>
+</div>
+<dl class="stats">
+<div><dt>experience</dt><dd>~2 years<small>since Feb 2025</small></dd></div>
+<div><dt>current_role</dt><dd>Full Stack Dev<small>ArthaCore IT Solutions</small></dd></div>
+<div><dt>main_stack</dt><dd>TypeScript<small>React · NestJS · PostgreSQL</small></dd></div>
+<div><dt>location</dt><dd>Gurugram<small>Haryana, India</small></dd></div>
+</dl>
+</div></header>
+
+<section class="band sys" id="system"><div class="wrap">
+<p class="path">// system.architecture</p>
+<h2>What I build, layer by layer</h2>
+<p class="lead">The healthcare platform I work on at ArthaCore: two front-end apps talk to NestJS microservices, which store data in PostgreSQL.</p>
+<div class="fig"><svg id="arch" role="img" aria-label="Diagram: a doctor web app in React and a patient app in Next.js send REST requests to NestJS microservices for users and auth, doctors, patients, master data and AI, which store data in PostgreSQL through TypeORM."></svg></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<p class="path">// skills</p>
+<h2>Tech stack</h2>
+<p class="lead">Tools I use every day across the frontend, backend and database.</p>
+<div class="skills" id="skl"></div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap">
+<p class="path">// experience</p>
+<h2>Where I work</h2>
+<p class="lead">Full-time since February 2025.</p>
+<article class="job">
+<div><h3>Full Stack Developer</h3><p class="when">ArthaCore IT Solutions Pvt Ltd<br>Gurugram · February 2025 – Present</p><span class="now">currently working</span></div>
+<ul>
+<li>Build features for a healthcare platform that connects doctors, clinics and patients.</li>
+<li>Develop the doctor web app in React and the patient app in Next.js with Redux Toolkit and Tailwind CSS.</li>
+<li>Build NestJS microservices for user management, doctors, patients, master data and an AI service, on PostgreSQL with TypeORM.</li>
+<li>Work on appointment booking, clinic messaging, patient records and email notifications.</li>
+<li>Fix bugs and security issues found in code reviews and QA test runs.</li>
+</ul>
+</article>
+</div></section>
+
+<section class="band" id="projects" style="padding-top:0"><div class="wrap">
+<p class="path">// projects</p>
+<h2>Projects</h2>
+<p class="lead">The parts of the platform I build and maintain.</p>
+<div class="projects" id="pjs"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div class="edu"><p class="path">// education</p><h3>Bachelor's degree, Computer Science</h3><p>Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal<br>May 2020 – May 2024</p></div></div></section>
+
+<section class="band sys" id="contact"><div class="wrap">
+<p class="path">// contact</p>
+<h2>Let's build something</h2>
+<p class="lead">Reach me by email, phone, GitHub or LinkedIn.</p>
+<div class="ct">
+<div><span>email</span><b id="em">hariomkirar2580@gmail.com</b><button class="btn" type="button" data-copy="em">Copy email</button></div>
+<div><span>phone</span><b id="ph">+91 62631 92306</b><button class="btn" type="button" data-copy="ph">Copy number</button></div>
+<div><span>github</span><b>hariom-7234</b><a class="btn" href="https://github.com/hariom-7234">Open GitHub ↗</a></div>
+<div><span>linkedin</span><b>hariom-rajput-2702801bb</b><a class="btn" href="https://www.linkedin.com/in/hariom-rajput-2702801bb/">Open profile ↗</a></div>
+</div>
+<p class="note" id="msg" aria-live="polite"></p>
+</div></section>
+<footer><div class="wrap">© Hariom Rajput · built with HTML, CSS and TypeScript habits</div></footer>
+
+<script>
+{
+const code=[
+'<span class="k">const</span> <span class="v">developer</span> <span class="p">= {</span>',
+'  <span class="p">name:</span> <span class="s">"Hariom Rajput"</span><span class="p">,</span>',
+'  <span class="p">role:</span> <span class="s">"Full Stack Developer"</span><span class="p">,</span>',
+'  <span class="p">company:</span> <span class="s">"ArthaCore IT Solutions"</span><span class="p">,</span>',
+'  <span class="p">since:</span> <span class="s">"Feb 2025"</span><span class="p">,</span>',
+'  <span class="p">location:</span> <span class="s">"Gurugram, India"</span><span class="p">,</span>',
+'  <span class="p">github:</span> <span class="s">"hariom-7234"</span><span class="p">,</span>',
+'  <span class="p">frontend: [</span><span class="s">"React"</span><span class="p">,</span> <span class="s">"Next.js"</span><span class="p">,</span> <span class="s">"Redux"</span><span class="p">],</span>',
+'  <span class="p">backend: [</span><span class="s">"NestJS"</span><span class="p">,</span> <span class="s">"Node.js"</span><span class="p">],</span>',
+'  <span class="p">database:</span> <span class="s">"PostgreSQL"</span><span class="p">,</span>',
+'  <span class="p">education:</span> <span class="s">"B.Tech CSE, RGPV"</span><span class="p">,</span>',
+'<span class="p">};</span>',
+'',
+'<span class="v">developer</span><span class="p">.</span><span class="y">build</span><span class="p">(</span><span class="s">"healthcare platform"</span><span class="p">);</span><span class="cur"></span>'];
+document.getElementById('code').innerHTML=code.map(l=>'<div>'+(l||' ')+'</div>').join('');
+
+const skills=[
+{t:'frontend/',i:['React.js','Next.js','Redux Toolkit','Tailwind CSS','HTML','CSS']},
+{t:'backend/',i:['NestJS','Node.js','REST APIs','Microservices']},
+{t:'database/',i:['PostgreSQL','TypeORM','SQL']},
+{t:'languages & tools/',i:['TypeScript','JavaScript','Git','Postman','VS Code']}];
+const projects=[
+{f:'apps/',b:'doctor-web',t:'Doctor web app',d:'A dashboard where doctors manage appointments, patients, charting and messages with patients.',s:['React','TypeScript','Tailwind CSS']},
+{f:'apps/',b:'patient-app',t:'Patient app',d:'Patients find doctors, book appointments for themselves or family members, and track their requests.',s:['Next.js','Redux Toolkit','Tailwind CSS']},
+{f:'services/',b:'api',t:'Backend microservices',d:'REST APIs for login, roles and permissions, bookings, patient data and notification emails, sharing code through a common library.',s:['NestJS','PostgreSQL','TypeORM']}];
+const chips=a=>'<ul class="chips">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+document.getElementById('skl').innerHTML=skills.map(g=>'<div class="sk"><h3>'+g.t+'</h3>'+chips(g.i)+'</div>').join('');
+document.getElementById('pjs').innerHTML=projects.map(p=>'<article class="pj"><div class="fp">'+p.f+'<b>'+p.b+'</b></div><div class="in"><h3>'+p.t+'</h3><p>'+p.d+'</p>'+chips(p.s)+'</div></article>').join('');
+
+const s=document.getElementById('arch');
+const svcs=['users-auth','doctor','patient','master-data','ai-service'];
+const node=(x,y,w,h,t,sub,col)=>'<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="10" fill="#111821" stroke="'+col+'" stroke-width="1.5" filter="url(#gl)"/><text x="'+(x+w/2)+'" y="'+(y+h/2-3)+'" text-anchor="middle" font-size="15" font-weight="600" fill="#e6edf3">'+t+'</text><text x="'+(x+w/2)+'" y="'+(y+h/2+16)+'" text-anchor="middle" font-size="13" fill="'+col+'">'+sub+'</text></g>';
+const ln=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/><line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="2" stroke-linecap="round" class="flow"/>';
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const narrow=W<520,cw=Math.min(250,(W-28)/2),ch=64,gap=W-2*cw;
+const cx=[gap/3,W-gap/3-cw];
+const zy=ch+60,pad=16,inner=W-2*pad;
+const cwid=t=>t.length*8.6+28;
+let rows=[[]],rw=0;
+svcs.forEach(t=>{const w=cwid(t);if(rw+w>inner&&rows[rows.length-1].length){rows.push([]);rw=0}rows[rows.length-1].push(t);rw+=w+10});
+const zh=46+rows.length*46+10;
+const dy=zy+zh+60,dh=ch,dw=Math.min(280,W-40),dx=(W-dw)/2;
+let o='<defs><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0"/></filter></defs>';
+cx.forEach((x,i)=>{o+=ln(x+cw/2,ch,x+cw/2,zy,i?'#ff7ab6':'#5cc8ff')});
+o+=ln(W/2,zy+zh,W/2,dy,'#3ddc97');
+if(!narrow){o+='<text x="'+(cx[0]+cw/2+14)+'" y="'+(ch+36)+'" font-size="12" fill="#93a1b2">REST</text><text x="'+(W/2+14)+'" y="'+(zy+zh+36)+'" font-size="12" fill="#93a1b2">TypeORM</text>'}
+o+=node(cx[0],0,cw,ch,narrow?'doctor-app':'doctor-web-app','React','#5cc8ff');
+o+=node(cx[1],0,cw,ch,'patient-app','Next.js','#ff7ab6');
+o+='<rect x="2" y="'+zy+'" width="'+(W-4)+'" height="'+zh+'" rx="12" fill="#0d131a" stroke="#3ddc97" stroke-opacity=".6" stroke-dasharray="6 5"/>';
+o+='<text x="'+pad+'" y="'+(zy+28)+'" font-size="14" font-weight="600" fill="#3ddc97">NestJS microservices</text>';
+rows.forEach((r,i)=>{const tw=r.reduce((a,t)=>a+cwid(t),0)+(r.length-1)*10;let x=(W-tw)/2;const y=zy+44+i*46;r.forEach(t=>{const w=cwid(t);o+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="34" rx="6" fill="#111821" stroke="#1f2a36"/><circle cx="'+(x+13)+'" cy="'+(y+17)+'" r="3.5" fill="#3ddc97"/><text x="'+(x+w/2+6)+'" y="'+(y+22)+'" text-anchor="middle" font-size="13" fill="#e6edf3">'+t+'</text>';x+=w+10})});
+o+=node(dx,dy,dw,dh,'PostgreSQL','database','#3ddc97');
+s.setAttribute('viewBox','0 0 '+W+' '+Math.max(H,dy+dh+8));
+s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+
+const msg=document.getElementById('msg');
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+const v=document.getElementById(b.dataset.copy).textContent;
+const done=t=>{msg.textContent=t};
+try{navigator.clipboard.writeText(v).then(()=>done('> copied: '+v),()=>done('> could not copy, select the text instead'))}catch(e){done('> could not copy, select the text instead')}
+}));
+}
+</script>
+</body>
+</html>
